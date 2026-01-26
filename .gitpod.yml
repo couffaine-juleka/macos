@@ -1,0 +1,17 @@
+tasks:
+  - init: docker pull dockurr/macos
+    command: |
+      # Check if virtualization is available
+      if [ -e /dev/kvm ]; then
+        echo "KVM is enabled. macOS should run at decent speeds."
+      else
+        echo "KVM not found. Expect extremely slow performance."
+      fi
+      # Run the macOS container
+      docker run -it --rm \
+        --name macos \
+        -p 8006:8006 \
+        --device=/dev/kvm \
+        --cap-add NET_ADMIN \
+        -e VERSION=13 \
+        dockurr/macos
